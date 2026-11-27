@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#07060F" />
+  <title>RUGTRAAK Registry</title>
+  <meta name="description" content="Public on-chain record of Solana tokens that died after a tracked wallet bought them, with the evidence behind each record." />
+</head>
+<body>
+  <canvas id="topo" aria-hidden="true"></canvas>
+  <div class="shell">
+    <header class="top">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <h1>RUGTRAAK Registry</h1>
+      </div>
+      <a id="program" class="chip mono" target="_blank" rel="noopener">devnet</a>
+    </header>
+
+    <section class="stats" aria-label="Registry totals">
+      <div class="tile"><span class="lbl">Tokens</span><span class="fig" id="s-mints">·</span></div>
+      <div class="tile"><span class="lbl">Wallets</span><span class="fig" id="s-wallets">·</span></div>
+      <div class="tile"><span class="lbl">Links</span><span class="fig" id="s-links">·</span></div>
+      <div class="tile"><span class="lbl">Authority</span><a class="fig mono small" id="s-auth" target="_blank" rel="noopener">·</a></div>
+    </section>
+
+    <form id="search" class="search" autocomplete="off">
+      <label for="q" class="sr">Token mint or wallet address</label>
+      <input id="q" class="carved mono" placeholder="Token mint or wallet address" spellcheck="false" />
+      <button class="btn" type="submit">Check</button>
+    </form>
+
+    <section id="result" class="panel hidden" aria-live="polite"></section>
+
+    <section class="panel">
+      <div class="panel-head"><h2>Records</h2><span class="mono muted" id="rec-count"></span></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Token</th><th class="num">Alert mcap</th><th class="num">ATH</th><th class="num">Dead after</th><th>Wallet</th><th>Recorded</th></tr></thead>
+          <tbody id="rows"><tr><td colspan="6" class="muted">Loading devnet accounts</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot muted">
+      A record means the RUGTRAAK watcher saw this token die after a tracked wallet bought it, under a fixed rule. It describes an observed pattern, not intent. Records are never overwritten; a wrong one is marked revoked and stays readable.
+    </footer>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

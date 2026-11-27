@@ -1,0 +1,8 @@
+{
+  "name": "rugtraak-registry",
+  "private": true,
+  "workspaces": ["writer", "web"],
+  "scripts": {
+    "test": "npm test -w writer"
+  }
+}

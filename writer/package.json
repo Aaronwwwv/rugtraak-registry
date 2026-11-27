@@ -1,0 +1,17 @@
+{
+  "name": "rugtraak-registry-writer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "keygen": "node keygen.mjs",
+    "init": "node init.mjs",
+    "attest": "node attest.mjs",
+    "e2e": "node e2e.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.98.0",
+    "bs58": "^6.0.0",
+    "buffer": "^6.0.3"
+  }
+}

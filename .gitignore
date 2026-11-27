@@ -1,0 +1,11 @@
+node_modules/
+dist/
+target/
+.env
+.env.*
+!.env.example
+writer/.keys/
+*.keypair.json
+id.json
+.claude/
+*.tgz
