@@ -5,21 +5,21 @@ import gsap from 'gsap';
 import { scroll, decay, fadeBefore } from './scrollfx.js';
 
 const BASE = 0.022;      // deg per ms at rest (one turn in about 16 s)
-const BOOST = 1.6;       // extra deg per ms per px/ms of scroll speed
-const RISE = 0.25;       // share of the scroll distance the coin travels up
-const LAYERS = 16;       // edge thickness slices
-const DEPTH = 26;        // px
+const BOOST = 0.45;      // extra deg per ms per px/ms of scroll speed
+const RISE = 0.32;       // share of the scroll distance the coin travels up
+const LAYERS = 18;       // extrusion slices: only the hexagon bars, the R and the crosshair have matter
+const DEPTH = 22;        // px
 
 export function startCoin(wrap, fadeAt) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const coin = document.createElement('div'); coin.className = 'coin';
   for (let i = 0; i < LAYERS; i++) {
-    const e = document.createElement('i'); e.className = 'edge';
+    const e = document.createElement('img'); e.className = 'edge'; e.src = '/logo-cut.png'; e.alt = '';
     e.style.transform = `translateZ(${(-DEPTH / 2 + (DEPTH * i) / (LAYERS - 1)).toFixed(2)}px)`;
     coin.appendChild(e);
   }
   for (const side of ['front', 'back']) {
-    const f = document.createElement('b'); f.className = `face ${side}`;
+    const f = document.createElement('img'); f.className = `face ${side}`; f.src = '/logo-cut.png'; f.alt = '';
     f.style.transform = side === 'front' ? `translateZ(${DEPTH / 2 + 0.5}px)` : `rotateY(180deg) translateZ(${DEPTH / 2 + 0.5}px)`;
     coin.appendChild(f);
   }

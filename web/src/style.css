@@ -155,14 +155,14 @@ pre { font-family: var(--f-mono); font-size: 12px; background: #050409; border: 
 .coin-wrap { position: fixed; z-index: 1; pointer-events: none; right: max(20px, calc((100vw - 1120px) / 2 + 40px)); top: 50%;
   width: min(380px, 34vw); height: min(380px, 34vw); margin-top: calc(min(380px, 34vw) / -2); perspective: 1100px; filter: blur(0.6px); will-change: transform, opacity; }
 .coin { position: absolute; inset: 0; transform-style: preserve-3d; }
-.coin .edge { position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(90deg, #3b1a7a, #1a6f63 50%, #3b1a7a); }
-.coin .face { position: absolute; inset: 0; border-radius: 50%; background: #05040a url(/coin.jpg) center / 112% no-repeat;
-  box-shadow: inset 0 0 0 3px rgba(153,69,255,0.55), inset 0 0 0 7px rgba(20,241,149,0.18), inset -18px -18px 40px rgba(0,0,0,0.45), inset 10px 10px 30px rgba(255,255,255,0.06); }
+.coin img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; backface-visibility: visible; }
+/* extrusion: the same cut-out logo, darker, stacked in depth, so the empty parts stay empty */
+.coin .edge { filter: brightness(0.32) saturate(0.9); }
+.coin .face { filter: drop-shadow(0 0 6px rgba(153, 69, 255, 0.25)); }
 @media (max-width: 860px) { .coin-wrap { right: -60px; width: 60vw; height: 60vw; margin-top: -30vw; opacity: 0.4; } }
 /* Logo strips between sections */
 .marquee { position: relative; z-index: 2; overflow: hidden; height: 120px; display: flex; align-items: center; opacity: 0.55;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.marquee .track { display: flex; gap: 54px; will-change: transform; }
+.marquee .track { display: flex; gap: 81px; will-change: transform; }
 .marquee .lg { width: 54px; height: 54px; object-fit: contain; flex: none; }
-.marquee .lg.r { border-radius: 12px; }
 .marquee .lg + .lg { margin-left: 0; }

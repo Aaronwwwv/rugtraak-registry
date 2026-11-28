@@ -3,7 +3,7 @@
 // Transform and opacity only; one gsap ticker; positions in typed arrays.
 import gsap from 'gsap';
 
-const COUNT = 14;
+const COUNT = 15;
 const COLORS = ['#7A35E8', '#5B1FC9', '#14F195', '#19D3C5', '#9945FF', '#0E8F74'];
 const VISCOSITY = 3800; // ms time constant of the move away from the cursor
 const REPEL = 0.7;      // share of the radius a bubble gives way
