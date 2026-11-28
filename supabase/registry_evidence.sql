@@ -14,6 +14,10 @@ create table if not exists public.registry_evidence (
 
 alter table public.registry_evidence enable row level security;
 
+-- The RUGTRAAK project revokes default privileges from anon, so read access is granted explicitly.
+grant select on table public.registry_evidence to anon, authenticated;
+revoke insert, update, delete, truncate on table public.registry_evidence from anon, authenticated;
+
 drop policy if exists "registry evidence is public" on public.registry_evidence;
 create policy "registry evidence is public" on public.registry_evidence
   for select to anon, authenticated using (true);

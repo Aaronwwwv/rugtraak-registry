@@ -47,14 +47,24 @@ async function fetchRows() {
 
 const groupAllowed = (g) => (GROUPS ? GROUPS.includes(g) : !/^wt_/i.test(g) && !/^confluence$/i.test(g));
 
-async function buyerOf(mainnet, sig) {
+// Raw JSON-RPC: web3.js v1 rejects version 1 transactions (its schema only knows legacy and 0).
+async function buyerOf(sig) {
   for (let i = 0; i < 4; i++) {
     try {
-      const tx = await mainnet.getTransaction(sig, { maxSupportedTransactionVersion: 0, commitment: 'confirmed' });
-      if (!tx) return null;
-      return tx.transaction.message.getAccountKeys().get(0).toBase58();
+      const res = await fetch(MAINNET_RPC, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'getTransaction',
+          params: [sig, { encoding: 'jsonParsed', commitment: 'confirmed', maxSupportedTransactionVersion: 1 }] }),
+      });
+      if (res.status === 429) throw new Error('rate limited');
+      const body = await res.json();
+      if (body.error) throw new Error(body.error.message);
+      const keys = body.result?.transaction?.message?.accountKeys;
+      if (!keys?.length) return null;
+      return typeof keys[0] === 'string' ? keys[0] : keys[0].pubkey; // fee payer
     } catch (e) {
-      if (i === 3) throw e;
+      if (i === 3) { console.log(`buyer unknown for ${sig.slice(0, 12)}: ${e.message}`); return null; }
       await sleep(1500 * (i + 1));
     }
   }
@@ -73,7 +83,6 @@ console.table(byGroup);
 
 const candidates = rows.filter((r) => groupAllowed(r.rugger ?? '') && qualifies(r));
 const devnet = new Connection(DEVNET_RPC, 'confirmed');
-const mainnet = new Connection(MAINNET_RPC, 'confirmed');
 const P = pdas(PROGRAM_ID);
 const auth = DRY ? null : loadAuthority();
 
@@ -84,7 +93,7 @@ for (const row of candidates) {
   try { new PublicKey(mint); } catch { console.log(`skip ${mint}: not a valid address`); continue; }
   if (await devnet.getAccountInfo(P.mint(mint))) { skipped++; continue; }
 
-  const buyer = await buyerOf(mainnet, row.tx_alerte);
+  const buyer = await buyerOf(row.tx_alerte);
   await sleep(300); // public mainnet RPC: stay polite
   const ev = buildEvidence(row, buyer);
   const hash = evidenceHash(ev);

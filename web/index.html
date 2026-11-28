@@ -3,50 +3,78 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#07060F" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="/favicon.png" />
   <title>RUGTRAAK Registry</title>
-  <meta name="description" content="Public on-chain record of Solana tokens that died after a tracked wallet bought them, with the evidence behind each record." />
+  <meta name="description" content="Public Solana record of pump.fun tokens that died after a tracked wallet bought them, with the evidence behind each record." />
 </head>
 <body>
-  <canvas id="topo" aria-hidden="true"></canvas>
-  <div class="shell">
-    <header class="top">
-      <div class="brand">
-        <span class="mark" aria-hidden="true"></span>
-        <h1>RUGTRAAK Registry</h1>
-      </div>
-      <a id="program" class="chip mono" target="_blank" rel="noopener">devnet</a>
-    </header>
+  <div class="aurora" id="aurora" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
-    <section class="stats" aria-label="Registry totals">
-      <div class="tile"><span class="lbl">Tokens</span><span class="fig" id="s-mints">·</span></div>
-      <div class="tile"><span class="lbl">Wallets</span><span class="fig" id="s-wallets">·</span></div>
-      <div class="tile"><span class="lbl">Links</span><span class="fig" id="s-links">·</span></div>
-      <div class="tile"><span class="lbl">Authority</span><a class="fig mono small" id="s-auth" target="_blank" rel="noopener">·</a></div>
-    </section>
+  <nav class="nav">
+    <a class="logo" href="#" aria-label="RUGTRAAK Registry"><img src="/logo.png" alt="" width="34" height="34" />RUGTRAAK <span class="light">Registry</span></a>
+    <a id="program" class="pill ghost mono" target="_blank" rel="noopener">devnet</a>
+  </nav>
 
-    <form id="search" class="search" autocomplete="off">
-      <label for="q" class="sr">Token mint or wallet address</label>
-      <input id="q" class="carved mono" placeholder="Token mint or wallet address" spellcheck="false" />
-      <button class="btn" type="submit">Check</button>
-    </form>
+  <section class="page page-1">
+  <canvas id="sphere" class="sphere" aria-hidden="true"></canvas>
+  <header class="wrap hero" data-reveal>
+    <div class="hero-text">
+      <h1><span class="strong">Tokens that died</span><br />right after a tracked wallet bought them.</h1>
+      <p class="lead" id="lead">Each record sits on Solana with the mainnet trade behind it and a hash of its data.</p>
+      <form id="search" class="search" autocomplete="off">
+        <label for="q" class="sr">Token mint or wallet address</label>
+        <input id="q" class="mono" placeholder="Paste a token mint or a wallet" spellcheck="false" />
+        <button class="pill white" type="submit">Check <span class="dot" aria-hidden="true">→</span></button>
+      </form>
+    </div>
+  </header>
 
-    <section id="result" class="panel hidden" aria-live="polite"></section>
+  <section id="result" class="wrap result hidden" aria-live="polite"></section>
 
-    <section class="panel">
-      <div class="panel-head"><h2>Records</h2><span class="mono muted" id="rec-count"></span></div>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Token</th><th class="num">Alert mcap</th><th class="num">ATH</th><th class="num">Dead after</th><th>Wallet</th><th>Recorded</th></tr></thead>
-          <tbody id="rows"><tr><td colspan="6" class="muted">Loading devnet accounts</td></tr></tbody>
-        </table>
-      </div>
-    </section>
-
-    <footer class="foot muted">
-      A record means the RUGTRAAK watcher saw this token die after a tracked wallet bought it, under a fixed rule. It describes an observed pattern, not intent. Records are never overwritten; a wrong one is marked revoked and stays readable.
-    </footer>
+  <div class="wrap stats" aria-label="Registry figures" data-reveal>
+    <div class="stat"><span class="fig" id="s-mints">·</span><span class="lbl">Tokens recorded</span></div>
+    <div class="stat"><span class="fig" id="s-wallets">·</span><span class="lbl">Buyer wallets</span></div>
+    <div class="stat"><span class="fig" id="s-median">·</span><span class="lbl">Median time to death</span></div>
+    <div class="stat"><span class="fig" id="s-hour">·</span><span class="lbl">Dead within one hour</span></div>
   </div>
+  </section>
+
+  <section class="page wrap block" data-reveal>
+    <h2><span class="strong" id="w-title">Wallets</span><br />and what happened after they bought.</h2>
+    <div class="wallets" id="wallets" role="list"></div>
+  </section>
+
+  <section class="page wrap block" data-reveal>
+    <div class="block-head">
+      <h2><span class="strong">Latest records</span></h2>
+      <button class="pill ghost" id="more" type="button">All records</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Token</th><th class="num">Alert mcap</th><th class="num">Peak</th><th class="num">Dead after</th><th>Buyer</th></tr></thead>
+        <tbody id="rows"><tr><td colspan="5" class="muted">Reading devnet</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="page page-4">
+  <div class="wrap block how" data-reveal>
+    <h2><span class="strong">How a record is made</span></h2>
+    <ol class="flow">
+      <li><span class="n mono">01</span><h3>Watcher</h3><p>RUGTRAAK follows developer and bundle wallets on mainnet, decodes their pump.fun and PumpSwap buys and tracks each token until its market cap falls to the threshold set at the alert.</p></li>
+      <li><span class="n mono">02</span><h3>Evidence</h3><p>The numbers, the mainnet transaction and the buyer wallet go into a public Supabase table. Tokens still alive after 72 hours are left out.</p></li>
+      <li><span class="n mono">03</span><h3>Registry</h3><p>The Anchor program stores the numbers and the SHA-256 of the evidence in one account per token, one per wallet and one per link. Records are never overwritten.</p></li>
+      <li><span class="n mono">04</span><h3>Check</h3><p>This page reads the accounts from Solana, downloads the evidence and recomputes the hash in your browser.</p></li>
+    </ol>
+  </div>
+
+  <footer class="wrap foot" data-reveal>
+    <p>A record describes what the watcher observed under a fixed rule. It says nothing about intent. A token or wallet with no record is not cleared: the watcher covers only the wallets it follows.</p>
+    <p class="mono muted" id="foot-ids"></p>
+  </footer>
+  </section>
+
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>
