@@ -6,7 +6,7 @@ import { scroll } from './scrollfx.js';
 const SIZE = 54;        // logo box, px
 const SPEED = 0.45;     // px of slide per px of scroll
 const GAP = SIZE * 1.5; // space between two logos
-const DRIFT = 0.012;    // px per ms when the page does not scroll
+const DRIFT = 0.01296;    // px per ms when the page does not scroll
 
 export function startMarquees(strips) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -9,6 +9,8 @@ const BOOST = 0.45;      // extra deg per ms per px/ms of scroll speed
 const RISE = 0.32;       // share of the scroll distance the coin travels up
 const LAYERS = 18;       // extrusion slices: only the hexagon bars, the R and the crosshair have matter
 const DEPTH = 22;        // px
+const WOBBLE = 7;        // deg, tilt of the spin axis: it traces a cone like a spinning top
+const WOBBLE_MS = 6500;  // one turn of the cone
 
 export function startCoin(wrap, fadeAt) {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -20,7 +22,8 @@ export function startCoin(wrap, fadeAt) {
   }
   for (const side of ['front', 'back']) {
     const f = document.createElement('img'); f.className = `face ${side}`; f.src = '/logo-cut.png'; f.alt = '';
-    f.style.transform = side === 'front' ? `translateZ(${DEPTH / 2 + 0.5}px)` : `rotateY(180deg) translateZ(${DEPTH / 2 + 0.5}px)`;
+    // One solid logo: the back face is the same image at the back, not turned, so after a half turn the R reads mirrored.
+    f.style.transform = `translateZ(${side === 'front' ? DEPTH / 2 + 0.5 : -(DEPTH / 2 + 0.5)}px)`;
     coin.appendChild(f);
   }
   wrap.appendChild(coin);
@@ -40,6 +43,9 @@ export function startCoin(wrap, fadeAt) {
     const dt = Math.min(gsap.ticker.deltaRatio() * 16.7, 64);
     decay(dt);
     angle = (angle + (BASE + scroll.speed * BOOST) * dt) % 360;
-    if (opacity > 0) coin.style.transform = `rotateY(${angle.toFixed(2)}deg)`;
+    if (opacity > 0) {
+      const w = (performance.now() / WOBBLE_MS) * Math.PI * 2;
+      coin.style.transform = `rotateX(${(WOBBLE * Math.sin(w)).toFixed(2)}deg) rotateZ(${(WOBBLE * Math.cos(w)).toFixed(2)}deg) rotateY(${angle.toFixed(2)}deg)`;
+    }
   });
 }
