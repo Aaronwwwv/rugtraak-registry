@@ -56,14 +56,6 @@ body::after { /* keeps the top of the page black like the reference */
 .page-1 { justify-content: flex-start; }
 .hero { min-height: min(72svh, 720px); display: flex; align-items: center; padding: 20px 0 40px; }
 .hero-text { position: relative; z-index: 2; }
-/* Pixel sphere: drawn sharp on a canvas, blurred once by CSS, kept in the background */
-.sphere { position: fixed; z-index: 1; pointer-events: none; right: max(-60px, calc((100vw - 1120px) / 2 - 80px)); top: 50%;
-  margin-top: calc(min(620px, 62vw) / -2); width: min(620px, 62vw); height: min(620px, 62vw); filter: blur(1px); opacity: 0.7; }
-@media (max-width: 860px) { .sphere { right: -25vw; width: 90vw; height: 90vw; margin-top: -45vw; } }
-/* Black separator bands with a thin zigzag */
-.band { position: relative; z-index: 2; height: 130px; display: flex; align-items: center;
-  background: linear-gradient(180deg, rgba(0,0,0,0) 0%, #000 22%, #000 78%, rgba(0,0,0,0) 100%); }
-.band canvas { display: block; width: 100%; height: 90px; }
 /* Scroll reveal */
 [data-reveal] { opacity: 0; transform: translate3d(0, 48px, 0); filter: blur(8px);
   transition: opacity 1100ms var(--out), transform 1100ms var(--out), filter 1100ms var(--out); }
@@ -158,3 +150,19 @@ pre { font-family: var(--f-mono); font-size: 12px; background: #050409; border: 
 }
 @media (max-width: 520px) { .pid { display: none; } .logo .light { display: none; } .search { flex-direction: row; } .flow { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .result { animation: none; } [data-reveal] { opacity: 1; transform: none; filter: none; transition: none; } }
+
+/* Coin: the RUGTRAAK logo as a thick plate turning on itself, fixed behind the content */
+.coin-wrap { position: fixed; z-index: 1; pointer-events: none; right: max(20px, calc((100vw - 1120px) / 2 + 40px)); top: 50%;
+  width: min(380px, 34vw); height: min(380px, 34vw); margin-top: calc(min(380px, 34vw) / -2); perspective: 1100px; filter: blur(0.6px); will-change: transform, opacity; }
+.coin { position: absolute; inset: 0; transform-style: preserve-3d; }
+.coin .edge { position: absolute; inset: 0; border-radius: 50%; background: linear-gradient(90deg, #3b1a7a, #1a6f63 50%, #3b1a7a); }
+.coin .face { position: absolute; inset: 0; border-radius: 50%; background: #05040a url(/coin.jpg) center / 112% no-repeat;
+  box-shadow: inset 0 0 0 3px rgba(153,69,255,0.55), inset 0 0 0 7px rgba(20,241,149,0.18), inset -18px -18px 40px rgba(0,0,0,0.45), inset 10px 10px 30px rgba(255,255,255,0.06); }
+@media (max-width: 860px) { .coin-wrap { right: -60px; width: 60vw; height: 60vw; margin-top: -30vw; opacity: 0.4; } }
+/* Logo strips between sections */
+.marquee { position: relative; z-index: 2; overflow: hidden; height: 120px; display: flex; align-items: center; opacity: 0.55;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.marquee .track { display: flex; gap: 54px; will-change: transform; }
+.marquee .lg { width: 54px; height: 54px; object-fit: contain; flex: none; }
+.marquee .lg.r { border-radius: 12px; }
+.marquee .lg + .lg { margin-left: 0; }

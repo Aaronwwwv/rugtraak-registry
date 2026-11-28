@@ -9,8 +9,8 @@ import { pdas, decodeRegistry, decodeMintRecord, decodeWalletRecord, decodeLink,
 import gsap from 'gsap';
 import Lenis from 'lenis';
 import { startBlobs } from './blobs.js';
-import { startSphere } from './sphere.js';
-import { startBands } from './band.js';
+import { startCoin } from './coin.js';
+import { startMarquees } from './marquee.js';
 
 const PROGRAM_ID = import.meta.env.VITE_PROGRAM_ID || '6ndvdRezkGR6sEf75j8PnAfeJ6ddjwT5PeXfGSuSMM6L';
 const RPC = import.meta.env.VITE_DEVNET_RPC || 'https://api.devnet.solana.com';
@@ -33,8 +33,8 @@ const solscan = (kind, v) => `https://solscan.io/${kind}/${v}`;
 const BUCKETS = [[0, 1, '<1m'], [1, 5, '5m'], [5, 15, '15m'], [15, 60, '1h'], [60, 360, '6h'], [360, Infinity, '6h+']];
 
 startBlobs($('aurora'));
-startSphere($('sphere'), $('wallets-section'));
-startBands([...document.querySelectorAll('.band canvas')]);
+startCoin($('coin'), $('wallets-section'));
+startMarquees([...document.querySelectorAll('.marquee')]);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lenis = null;
 if (!reduce) {
@@ -43,7 +43,8 @@ if (!reduce) {
   gsap.ticker.lagSmoothing(0);
 }
 // Reveal replays: a block leaves the viewport, it resets, so scrolling back to it plays the transition again.
-const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('in', e.isIntersecting)), { threshold: 0.12 });
+// threshold 0 + margin: a block taller than the screen (all 507 rows) stays visible while any part of it is on screen.
+const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('in', e.isIntersecting)), { threshold: 0, rootMargin: '0px 0px -8% 0px' });
 document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
 $('program').href = exDev('address', PROGRAM_ID);

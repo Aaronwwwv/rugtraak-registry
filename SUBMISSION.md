@@ -40,7 +40,7 @@ A record describes what the watcher observed under a fixed rule, not anyone's in
 Rust, Anchor, Solana web3.js, Supabase (Postgres, RLS, REST), Node.js, Vite, JavaScript, Cloudflare Pages
 
 ## Links
-- Repo: GITHUB_URL
+- Repo: https://github.com/Aaronwwwv/rugtraak-registry
 - Live demo: https://rugtraak-registry.pages.dev
 - Video: VIDEO_URL
 

@@ -29,7 +29,7 @@ export function startBlobs(root) {
       const big = i < 4;
       r[i] = (big ? 14 + Math.random() * 10 : 4 + Math.random() * 7) * vmax / 2;
       x[i] = Math.random() * W; y[i] = Math.random() * (H + 2 * r[i]) - r[i];
-      v[i] = (big ? 0.006 : 0.012 + Math.random() * 0.014) * (H / 900); // px per ms
+      v[i] = (big ? 0.006 : 0.012 + Math.random() * 0.014) * (H / 900) * 1.2; // px per ms
       ph[i] = Math.random() * Math.PI * 2;
       base[i] = big ? 0.16 + Math.random() * 0.08 : 0.16 + Math.random() * 0.12;
       const el = els[i];
