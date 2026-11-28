@@ -116,10 +116,14 @@ tbody tr { cursor: pointer; transition: background 240ms var(--out); }
 .sub { color: var(--muted); font-family: var(--f-mono); font-size: 12px; margin-left: 8px; }
 
 /* Result panel */
-.result { margin-top: -40px; margin-bottom: 40px; padding: 28px; border-radius: 20px; background: var(--panel); border: 1px solid #2A2638;
-  box-shadow: inset 1px 1px 0 rgba(153,69,255,0.16), 0 30px 60px rgba(40, 10, 90, 0.35); backdrop-filter: blur(16px) saturate(140%);
-  animation: rise 620ms var(--out); }
-@supports not (backdrop-filter: blur(1px)) { .result { background: #0D0B14; } }
+/* Result panel in the style of solana.com cards: near-black, a hairline border, a soft violet haze in the
+   bottom right and a staircase of thin horizontal lines fading in from that corner. */
+.result { position: relative; isolation: isolate; overflow: hidden; margin-top: -40px; margin-bottom: 40px; padding: 28px; border-radius: 16px;
+  background: radial-gradient(120% 90% at 100% 100%, rgba(91, 31, 201, 0.28) 0%, rgba(40, 12, 90, 0.12) 38%, rgba(0, 0, 0, 0) 70%), #030305;
+  border: 1px solid #1C1A24; animation: rise 620ms var(--out); }
+.result::after { content: ''; position: absolute; z-index: -1; right: 0; bottom: 0; width: 46%; height: 62%; pointer-events: none;
+  background: repeating-linear-gradient(180deg, rgba(150, 120, 255, 0.16) 0 2px, transparent 2px 9px);
+  -webkit-mask-image: linear-gradient(155deg, transparent 38%, #000 82%); mask-image: linear-gradient(155deg, transparent 38%, #000 82%); }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
 .res-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
 .res-head h2 { margin: 0; font-size: 30px; }

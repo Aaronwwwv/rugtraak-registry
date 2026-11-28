@@ -48,16 +48,65 @@ Rust, Anchor, Solana web3.js, Supabase (Postgres, RLS, REST), Node.js, Vite, Jav
 
 # Demo video script (target 2:40, hard limit 3:00)
 
-Record the browser at 1920x1080, with the page already loaded. Speak in English, calmly. Lines in quotes are spoken.
+Before recording:
 
-| Time | Screen | Voice |
-|---|---|---|
-| 0:00-0:15 | Home of the page, cursor still | "On pump.fun, some wallets buy tokens that die within minutes, and the same names keep coming back. There is no shared, checkable place to see that history before you buy." |
-| 0:15-0:35 | Scroll slowly to the four figures | "RUGTRAAK, the watcher I built, follows these wallets on mainnet. 507 tokens are now recorded on Solana. Median life after the alert: one minute. 95 percent died within an hour." |
-| 0:35-1:05 | Scroll to the wallets list, click the first wallet (3cHs…yQU9) | "Each wallet gets a profile computed from its on-chain records. This one is linked to 279 dead tokens. 82 percent died less than ten minutes after it bought. The same ticker names repeat across the tokens it bought." Point at "Names that repeat". |
-| 1:05-1:40 | Click one of its tokens in the list | "Every token has its numbers: market cap at the alert, peak, threshold, time to death, and the mainnet transaction. Here is that trade on Solscan." Open the alert transaction link in a new tab, show it 3 seconds, come back. |
-| 1:40-2:05 | Point at the green badge, open "Evidence stored in Supabase" | "The full evidence lives in Supabase. The program stores its SHA-256. The page downloads the evidence and recomputes the hash in your browser: it matches the chain, so the evidence has not changed since it was written. The numbers themselves can be checked against the mainnet transaction." |
-| 2:05-2:25 | Click "record account", show Solana Explorer | "This is the record account of our Anchor program on devnet. One account per token, per wallet and per link. Records are never overwritten. A wrong one can only be marked revoked." |
-| 2:25-2:40 | Paste a random mint in the search | "A token with no record is not cleared: the watcher only covers the wallets it follows." |
+- Run `.\scripts\finish.ps1` so the page online is the latest version.
+- Open https://rugtraak-registry.pages.dev in Chrome, at 100 % zoom, full screen (F11), and wait until the four figures show 507, 16, 1 min and 95 %.
+- Close the other tabs and hide the bookmarks bar.
+- Screen: Xbox Game Bar (Win + Alt + R) or OBS, 1920 x 1080, microphone on.
+- Phone shots: horizontal, on the tripod, face lit from the front.
 
-Before recording: close other tabs, hide bookmarks bar, set browser zoom to 100 %, wait for the figures to load.
+Speak calmly, in English. Lines in quotes are what you say.
+
+
+## 1. Facecam intro (0:00 to 0:15)
+
+Phone, you on camera.
+
+"On pump.fun, some wallets buy a token, and a few minutes later that token is dead. Then the same names come back under a new address. The problem is that, before you buy, there is no shared place where you can check that history and trust what you read."
+
+
+## 2. The page (0:15 to 0:35)
+
+Screen: the home page, then a slow scroll down to the four figures.
+
+"So I built RUGTRAAK, a watcher that follows these wallets on mainnet. For this hackathon, I put what it found on Solana. Right now there are 507 dead tokens in the registry. Half of them died within one minute of the alert, and 95 percent within an hour."
+
+
+## 3. A wallet (0:35 to 1:05)
+
+Screen: scroll to the wallets list, then click the first wallet, 3cHs...yQU9.
+
+"Each wallet gets a profile, computed from its records on-chain. This one, for example, bought 279 tokens that all died, and 82 percent of them died less than ten minutes after it bought. On top of that, you can see the same ticker names coming back again and again."
+
+Point at the line "Names that repeat".
+
+
+## 4. A token (1:05 to 1:40)
+
+Screen: click one of its tokens in the list.
+
+"Now if I open one of these tokens, I get its numbers: the market cap at the alert, the peak, the threshold, and how long it lived. And because every figure comes from a real trade, here is that trade on Solscan, on mainnet."
+
+Open the alert transaction link in a new tab, stay 3 seconds, come back.
+
+
+## 5. The proof (1:40 to 2:05)
+
+Screen: point at the green badge, then open "Evidence stored in Supabase".
+
+"The full evidence is stored in Supabase, while the program keeps its SHA-256 hash on Solana. When you open a record, the page downloads the evidence and computes the hash again in your browser. It matches the chain, which means the evidence has not changed since it was written. And if you want to check the numbers themselves, the mainnet transaction is right there."
+
+
+## 6. On Solana (2:05 to 2:25)
+
+Screen: click "record account" and show the Solana Explorer page.
+
+"This is the record account of our Anchor program on devnet. There is one account per token, one per wallet and one per link between them. A record is never overwritten: if one is wrong, it can only be marked as revoked, and it stays visible."
+
+
+## 7. Facecam outro (2:25 to 2:40)
+
+Phone, you on camera.
+
+"One last thing: a token with no record is not safe for all that, because the watcher only covers the wallets it follows. That's RUGTRAAK Registry. The code is open source, and the page is live. Thanks for watching."
