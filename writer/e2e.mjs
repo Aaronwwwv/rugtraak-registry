@@ -1,5 +1,5 @@
-// Devnet checks of the program's guards, run against the deployed program. Writes nothing that succeeds:
-// every transaction below must be rejected by the program.
+// Devnet checks of the program's guards, run against the deployed program. Apart from a 0.005 SOL
+// transfer that funds a throwaway key, every transaction below must be rejected by the program.
 //   1. a key that is not the authority cannot attest
 //   2. an already recorded mint cannot be attested again (records are never overwritten)
 //   3. a second initialize is refused (the registry exists)

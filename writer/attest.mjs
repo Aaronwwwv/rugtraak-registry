@@ -104,7 +104,7 @@ for (const row of candidates) {
   try {
     // 1. Evidence first, so the page always finds the data behind an on-chain hash.
     await sb('POST', 'registry_evidence?on_conflict=mint', [{ mint, evidence: ev, evidence_hash: hash, buyer_wallet: buyer }],
-      { Prefer: 'resolution=merge-duplicates,return=minimal' });
+      { Prefer: 'resolution=ignore-duplicates,return=minimal' });
     // 2. On-chain record (+ wallet record and link when the buyer is known), one transaction.
     const tx = new Transaction().add(ixAttestMint(PROGRAM_ID, auth.publicKey, mint, toArgs(ev)));
     if (buyer) {

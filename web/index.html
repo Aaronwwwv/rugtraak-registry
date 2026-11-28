@@ -16,8 +16,8 @@
     <a id="program" class="pill ghost mono" target="_blank" rel="noopener">devnet</a>
   </nav>
 
-  <section class="page page-1">
   <canvas id="sphere" class="sphere" aria-hidden="true"></canvas>
+  <section class="page page-1">
   <header class="wrap hero" data-reveal>
     <div class="hero-text">
       <h1><span class="strong">Tokens that died</span><br />right after a tracked wallet bought them.</h1>
@@ -40,10 +40,14 @@
   </div>
   </section>
 
-  <section class="page wrap block" data-reveal>
+  <div class="band" aria-hidden="true"><canvas></canvas></div>
+
+  <section class="page wrap block" id="wallets-section" data-reveal>
     <h2><span class="strong" id="w-title">Wallets</span><br />and what happened after they bought.</h2>
     <div class="wallets" id="wallets" role="list"></div>
   </section>
+
+  <div class="band" aria-hidden="true"><canvas></canvas></div>
 
   <section class="page wrap block" data-reveal>
     <div class="block-head">
@@ -57,6 +61,8 @@
       </table>
     </div>
   </section>
+
+  <div class="band" aria-hidden="true"><canvas></canvas></div>
 
   <section class="page page-4">
   <div class="wrap block how" data-reveal>

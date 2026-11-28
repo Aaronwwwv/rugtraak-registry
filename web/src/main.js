@@ -10,6 +10,7 @@ import gsap from 'gsap';
 import Lenis from 'lenis';
 import { startBlobs } from './blobs.js';
 import { startSphere } from './sphere.js';
+import { startBands } from './band.js';
 
 const PROGRAM_ID = import.meta.env.VITE_PROGRAM_ID || '6ndvdRezkGR6sEf75j8PnAfeJ6ddjwT5PeXfGSuSMM6L';
 const RPC = import.meta.env.VITE_DEVNET_RPC || 'https://api.devnet.solana.com';
@@ -32,7 +33,8 @@ const solscan = (kind, v) => `https://solscan.io/${kind}/${v}`;
 const BUCKETS = [[0, 1, '<1m'], [1, 5, '5m'], [5, 15, '15m'], [15, 60, '1h'], [60, 360, '6h'], [360, Infinity, '6h+']];
 
 startBlobs($('aurora'));
-startSphere($('sphere'));
+startSphere($('sphere'), $('wallets-section'));
+startBands([...document.querySelectorAll('.band canvas')]);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let lenis = null;
 if (!reduce) {
@@ -40,7 +42,8 @@ if (!reduce) {
   gsap.ticker.add((time) => lenis.raf(time * 1000));
   gsap.ticker.lagSmoothing(0);
 }
-const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.12 });
+// Reveal replays: a block leaves the viewport, it resets, so scrolling back to it plays the transition again.
+const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('in', e.isIntersecting)), { threshold: 0.12 });
 document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
 $('program').href = exDev('address', PROGRAM_ID);
@@ -180,12 +183,12 @@ async function showWallet(wallet) {
     </dl>`);
 }
 
-// Names this wallet's tokens reused (serial relaunches of the same ticker).
+// Ticker names that repeat across the tokens this wallet bought.
 function reused(recs) {
   const c = new Map();
   for (const r of recs) { const t = tickers.get(r.mint); if (t) c.set(t, (c.get(t) ?? 0) + 1); }
   const top = [...c].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 6);
-  return top.length ? `<dt>Names launched again</dt><dd>${top.map(([t, n]) => `${esc(t)} ×${n}`).join(' · ')}</dd>` : '';
+  return top.length ? `<dt>Names that repeat</dt><dd>${top.map(([t, n]) => `${esc(t)} ×${n}`).join(' · ')}</dd>` : '';
 }
 
 function showNone(addr) {

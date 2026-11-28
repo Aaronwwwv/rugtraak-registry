@@ -1,66 +1,74 @@
-// Slowly turning pixel sphere: meridians and parallels as points, rotated, projected, snapped to a
-// pixel grid. Back pixels dark violet, front violet, front centre Solana green. Blurred by CSS once.
+// Wireframe sphere fixed on screen: meridians and parallels as thin segments, back half dim, front half
+// in Solana colours. Fades out as the wallets section comes up. Rect read on scroll only.
 import gsap from 'gsap';
 
-const CELL = 6;            // grid in CSS px (canvas is drawn at this size, then scaled)
-const STEP = Math.PI / 12; // 15 degrees between lines
-const SPIN = 0.00006;      // rad per ms
-const TILT = 0.38;
+const STEP = Math.PI / 12;   // 15 degrees between lines
+const SEG = 0.06;            // sampling step along a line (rad)
+const SPIN = 0.00005;        // rad per ms
+const TILT = 0.4;
 
-export function startSphere(canvas) {
+export function startSphere(canvas, fadeAt) {
   const ctx = canvas.getContext('2d');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // sample points once
-  const pts = [];
-  for (let lat = -Math.PI / 2 + STEP; lat < Math.PI / 2 - 1e-6; lat += STEP)
-    for (let lon = 0; lon < Math.PI * 2; lon += 0.035) pts.push(lat, lon);
-  for (let lon = 0; lon < Math.PI * 2 - 1e-6; lon += STEP)
-    for (let lat = -Math.PI / 2; lat <= Math.PI / 2; lat += 0.035) pts.push(lat, lon);
-  const P = new Float32Array(pts);
-  let G = 0, depth = new Float32Array(0), visible = true, last = 0;
-  const COLORS = ['#2A0F5E', '#3C1785', '#5B23B8', '#7A35E8', '#9945FF', '#6FA8FF', '#19D3C5', '#14F195'];
+  const lines = [];
+  for (let lat = -Math.PI / 2 + STEP; lat < Math.PI / 2 - 1e-6; lat += STEP) {
+    const l = []; for (let lon = 0; lon <= Math.PI * 2 + 1e-6; lon += SEG) l.push(lat, lon); lines.push(new Float32Array(l));
+  }
+  for (let lon = 0; lon < Math.PI * 2 - 1e-6; lon += STEP) {
+    const l = []; for (let lat = -Math.PI / 2; lat <= Math.PI / 2 + 1e-6; lat += SEG) l.push(lat, lon); lines.push(new Float32Array(l));
+  }
+  const maxPts = Math.max(...lines.map((l) => l.length / 2));
+  const px = new Float32Array(maxPts), py = new Float32Array(maxPts), pz = new Float32Array(maxPts);
+  let S = 0, dpr = 1, last = 0, grad = null;
 
   function layout() {
-    const r = canvas.getBoundingClientRect();
-    G = Math.max(40, Math.round(r.width / CELL));
-    canvas.width = G; canvas.height = G;           // one canvas pixel per grid cell: sharp pixels
-    canvas.style.imageRendering = 'pixelated';
-    depth = new Float32Array(G * G);
+    const rect = canvas.getBoundingClientRect();
+    dpr = Math.min(devicePixelRatio || 1, 1.5); S = rect.width;
+    canvas.width = canvas.height = Math.round(S * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    grad = ctx.createLinearGradient(S * 0.15, S * 0.1, S * 0.85, S * 0.9);
+    grad.addColorStop(0, 'rgba(178, 120, 255, 1)'); grad.addColorStop(0.55, 'rgba(60, 225, 210, 0.95)'); grad.addColorStop(1, 'rgba(20, 241, 149, 1)');
   }
 
   function draw(a) {
-    depth.fill(-2);
-    const R = G * 0.46, c = G / 2, ct = Math.cos(TILT), st = Math.sin(TILT);
-    for (let i = 0; i < P.length; i += 2) {
-      const lat = P[i], lon = P[i + 1] + a;
-      let x = Math.cos(lat) * Math.sin(lon), y = Math.sin(lat), z = Math.cos(lat) * Math.cos(lon);
-      const y2 = y * ct - z * st, z2 = y * st + z * ct;
-      const px = Math.round(c + x * R), py = Math.round(c - y2 * R);
-      const k = py * G + px;
-      if (z2 > depth[k]) depth[k] = z2;
+    const R = S * 0.44, c = S / 2, ct = Math.cos(TILT), st = Math.sin(TILT);
+    ctx.clearRect(0, 0, S, S);
+    ctx.lineWidth = 1; ctx.lineJoin = 'round';
+    for (let pass = 0; pass < 2; pass++) {            // 0 = back, 1 = front
+      ctx.strokeStyle = pass ? grad : 'rgba(122, 53, 232, 0.28)';
+      ctx.beginPath();
+      for (const L of lines) {
+        const n = L.length / 2;
+        for (let i = 0; i < n; i++) {
+          const lat = L[i * 2], lon = L[i * 2 + 1] + a;
+          const x = Math.cos(lat) * Math.sin(lon), y = Math.sin(lat), z = Math.cos(lat) * Math.cos(lon);
+          px[i] = c + x * R; py[i] = c - (y * ct - z * st) * R; pz[i] = y * st + z * ct;
+        }
+        for (let i = 1; i < n; i++) {
+          const front = pz[i - 1] + pz[i] > 0;
+          if (front !== (pass === 1)) continue;
+          ctx.moveTo(px[i - 1], py[i - 1]); ctx.lineTo(px[i], py[i]);
+        }
+      }
+      ctx.stroke();
     }
-    ctx.clearRect(0, 0, G, G);
-    for (let k = 0; k < depth.length; k++) {
-      const z = depth[k];
-      if (z < -1.5) continue;
-      const x = k % G, y = (k / G) | 0;
-      const centre = 1 - Math.hypot(x - c, y - c) / (G * 0.46);
-      let idx = Math.round(((z + 1) / 2) * 5);                      // back to front
-      if (z > 0.55 && centre > 0.55) idx = 6 + (centre > 0.8 ? 1 : 0); // light front centre
-      ctx.fillStyle = COLORS[Math.max(0, Math.min(7, idx))];
-      ctx.globalAlpha = z < 0 ? 0.45 : 0.95;
-      ctx.fillRect(x, y, 1, 1);
-    }
-    ctx.globalAlpha = 1;
   }
 
-  layout(); addEventListener('resize', layout);
+  function fade() {
+    const H = innerHeight, top = fadeAt.getBoundingClientRect().top;
+    const o = Math.max(0, Math.min(1, (top - H * 0.15) / (H * 0.55)));
+    canvas.style.opacity = (0.7 * o).toFixed(3);
+    canvas.style.visibility = o === 0 ? 'hidden' : 'visible';
+  }
+
+  layout(); fade();
+  addEventListener('resize', () => { layout(); fade(); });
+  addEventListener('scroll', fade, { passive: true });
   if (reduce) { draw(0.6); return; }
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }).observe(canvas);
   gsap.ticker.add(() => {
-    if (!visible || document.hidden) return;
+    if (document.hidden || canvas.style.visibility === 'hidden') return;
     const now = performance.now();
-    if (now - last < 40) return; // 25 redraws per second is enough for a slow spin
+    if (now - last < 33) return;
     last = now; draw(now * SPIN);
   });
 }
