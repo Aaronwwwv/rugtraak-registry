@@ -163,7 +163,7 @@ pre { font-family: var(--f-mono); font-size: 12px; background: #050409; border: 
 .coin .face { filter: drop-shadow(0 0 6px rgba(153, 69, 255, 0.25)); }
 @media (max-width: 860px) { .coin-wrap { right: -60px; width: 60vw; height: 60vw; margin-top: -30vw; opacity: 0.4; } }
 /* Logo strips between sections */
-.marquee { position: relative; z-index: 2; overflow: hidden; height: 120px; margin: 300px 0; display: flex; align-items: center; opacity: 0.55;
+.marquee { position: relative; z-index: 2; overflow: hidden; height: 120px; margin: 100px 0; display: flex; align-items: center; opacity: 0.55;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
 .marquee .track { display: flex; gap: 81px; will-change: transform; }
 .marquee .lg { width: 54px; height: 54px; object-fit: contain; flex: none; }
