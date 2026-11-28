@@ -9,6 +9,8 @@ On devnet today: 507 tokens, 16 buyer wallets. Median time from the alert to dea
 - Live page: https://rugtraak-registry.pages.dev
 - Demo video: VIDEO_URL
 
+![Home](docs/home.jpg)
+
 ## The problem
 
 On pump.fun, some wallets launch or bundle-buy a token and let it die within minutes. Before buying, a trader can check the token, but there is no shared, verifiable place that says "this wallet has been involved in N tokens that died right after it bought". Lists that exist are screenshots, Telegram messages or private databases.
@@ -24,6 +26,10 @@ During the hackathon I added the part that makes this data public and checkable:
 3. **A verification page.** It reads the registry straight from devnet, fetches the evidence from Supabase, recomputes the SHA-256 in the browser and shows whether it matches the hash stored on-chain. Paste a token or a wallet to check it. Each wallet gets a risk profile computed from its on-chain records: number of dead tokens, median life after its buy, share dead in under 10 minutes, median peak against the alert market cap, distribution of time to death, and ticker names that repeat across the tokens it bought (tickers come from the evidence table, the figures from the on-chain accounts).
 
 A record states an observed pattern under a fixed rule. It is not a claim about anyone's intent.
+
+| Wallet profile | Token record |
+|---|---|
+| ![Wallet profile](docs/wallet.jpg) | ![Token record](docs/token.jpg) |
 
 ## Architecture
 

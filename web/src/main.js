@@ -47,7 +47,7 @@ const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList
 document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
 
 $('program').href = exDev('address', PROGRAM_ID);
-$('program').textContent = `Devnet · ${short(PROGRAM_ID)}`;
+$('program').innerHTML = `Devnet<span class="pid"> · ${short(PROGRAM_ID)}</span>`;
 $('foot-ids').textContent = `Program ${PROGRAM_ID} · Registry ${P.registry().toBase58()}`;
 
 let records = [], links = [], byMint = new Map(), walletsOf = new Map(), mintsOf = new Map(), tickers = new Map();
@@ -179,8 +179,9 @@ async function showWallet(wallet) {
       <dt>Address</dt><dd><a href="${solscan('account', wallet)}" target="_blank" rel="noopener">${esc(wallet)}</a></dd>
       ${reused(p.recs)}
       <dt>Seen</dt><dd>${date(w.firstSeen)} to ${date(w.lastSeen)} (registry write times)</dd>
-      <dt>Tokens</dt><dd><div class="tokens">${p.recs.map((r) => `<a href="#${esc(r.mint)}" data-mint="${esc(r.mint)}">${esc(tickers.get(r.mint) ?? short(r.mint))} · ${mins(r.minutesToDeath)}</a>`).join('')}</div></dd>
+      <dt>Tokens</dt><dd><div class="tokens" id="tok-list">${chips(p.recs.slice(0, 40))}</div>${p.recs.length > 40 ? `<button class="pill ghost" id="tok-more" type="button" style="margin-top:12px">All ${p.recs.length}</button>` : ''}</dd>
     </dl>`);
+  $('tok-more')?.addEventListener('click', (e) => { $('tok-list').innerHTML = chips(p.recs); e.currentTarget.remove(); });
 }
 
 // Ticker names that repeat across the tokens this wallet bought.
@@ -190,6 +191,8 @@ function reused(recs) {
   const top = [...c].filter(([, n]) => n > 1).sort((a, b) => b[1] - a[1]).slice(0, 6);
   return top.length ? `<dt>Names that repeat</dt><dd>${top.map(([t, n]) => `${esc(t)} ×${n}`).join(' · ')}</dd>` : '';
 }
+
+const chips = (recs) => recs.map((r) => `<a href="#${esc(r.mint)}" data-mint="${esc(r.mint)}">${esc(tickers.get(r.mint) ?? short(r.mint))} · ${mins(r.minutesToDeath)}</a>`).join('');
 
 function showNone(addr) {
   show(`<div class="res-head"><h2><span class="strong">${esc(short(addr))}</span></h2><span class="badge info">no record</span></div>

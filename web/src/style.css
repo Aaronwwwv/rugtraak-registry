@@ -156,5 +156,5 @@ pre { font-family: var(--f-mono); font-size: 12px; background: #050409; border: 
   .flow { grid-template-columns: 1fr 1fr; row-gap: 28px; }
   .kv { grid-template-columns: 1fr; } .kv dt { margin-top: 8px; }
 }
-@media (max-width: 520px) { .search { flex-direction: row; } .flow { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .pid { display: none; } .logo .light { display: none; } .search { flex-direction: row; } .flow { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) { .result { animation: none; } [data-reveal] { opacity: 1; transform: none; filter: none; transition: none; } }

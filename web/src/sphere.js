@@ -57,7 +57,7 @@ export function startSphere(canvas, fadeAt) {
   function fade() {
     const H = innerHeight, top = fadeAt.getBoundingClientRect().top;
     const o = Math.max(0, Math.min(1, (top - H * 0.15) / (H * 0.55)));
-    canvas.style.opacity = (0.7 * o).toFixed(3);
+    canvas.style.opacity = ((innerWidth < 860 ? 0.35 : 0.7) * o).toFixed(3);
     canvas.style.visibility = o === 0 ? 'hidden' : 'visible';
   }
 
